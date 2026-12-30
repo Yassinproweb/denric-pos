@@ -1,0 +1,10 @@
+node_modules
+session.key
+.git
+tmp
+.air.toml
+pos.db
+pos.db-shm
+pos.db-wal
+*.key
+static/assets/uploads

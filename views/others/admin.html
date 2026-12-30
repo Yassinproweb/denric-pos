@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=1367">
+  <title>Point Of Sale - Manage Business</title>
+
+  {{ template "font" . }}
+
+  <link href="/assets/hugeicons.css" rel="stylesheet">
+  <link href="/assets/card.png" rel="shortcut icon" type="image/x-icon" />
+  <link href="/css/output.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-pos_bla h-screen flex items-start justify-center">
+  <div class="relative w-screen aspect-[16/10] bg-pos_whi">
+    {{ template "navbar" . }}
+
+    <div class="w-[93%] h-full flex flex-col items-center justify-center gap-5 p-5 bg-[#f5f6fa]">
+      <div class="w-full flex flex-col items-center justify-start gap-2.5">
+        <h2 class="text-xl text-pos_bla font-medium">Business/ Store Management</h2>
+
+        {{ if .Error }}
+        <p class="text-base text-pos_cld font-medium p-1 py-0.5 border-2 border-pos_cld/45 rounded bg-pos_cld/5">{{
+          .Error }}</p>
+        {{ end }}
+        {{ if .Success }}
+        <p class="text-base text-pos_dlv font-medium p-1 py-0.5 border-2 border-pos_dlv/45 rounded bg-pos_dlv/5">{{
+          .Success }}</p>
+        {{ end }}
+      </div>
+
+      <form class="w-[55%] flex flex-col items-start justify-center gap-5" method="POST" action="/pos/admin"
+        enctype="multipart/form-data">
+        <h2 class="text-2xl text-pos_bla font-bold">Business Details</h2>
+
+        <div class="w-full grid grid-cols-2 gap-5">
+          <div class="w-full flex flex-col items-start justify-start gap-2.5">
+            <label for="business_name" class="text-base text-pos_bla font-medium">Company name</label>
+            <input type="text" id="business_name" name="business_name" value="{{ .Business.BusinessName }}"
+              class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+              required>
+          </div>
+          <div class="w-full flex flex-col items-start justify-start gap-2.5">
+            <label for="restaurant_name" class="text-base text-pos_bla font-medium">Trading name</label>
+            <input type="text" id="restaurant_name" name="restaurant_name" value="{{ .Business.RestaurantName }}"
+              class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+              required>
+          </div>
+        </div>
+        <div class="w-full flex flex-col items-start justify-start gap-2.5">
+          <label for="location" class="text-base text-pos_bla font-medium">Location</label>
+          <input type="text" id="location" name="location" value="{{ .Business.Location }}"
+            class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+            required>
+        </div>
+
+        <div class="w-full flex flex-col items-start justify-start gap-2.5">
+          <label for="logo" class="text-base text-pos_bla font-medium">Logo</label>
+          <div class="w-full flex items-center gap-3">
+            {{ if .Business.Logo }}
+            <img src="{{ .Business.Logo }}" alt="" class="size-12 rounded-lg object-cover border border-pos_bla/15">
+            {{ else }}
+            <span
+              class="size-12 flex items-center justify-center rounded-lg bg-pos_col text-pos_whi text-lg font-black">{{
+              .Business.Initial }}</span>
+            {{ end }}
+            <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/webp"
+              class="flex-1 text-sm text-pos_bla px-3 py-2.5 rounded-lg border-2 border-pos_bla/45">
+          </div>
+          {{ if .Business.Logo }}
+          <label class="flex items-center gap-2 text-sm text-pos_bla">
+            <input type="checkbox" name="remove_logo"> Remove current logo
+          </label>
+          {{ end }}
+        </div>
+
+        <div class="w-full flex flex-col items-start gap-0.5">
+          <h3 class="text-xl text-pos_bla font-bold">Change Admin Password</h3>
+          <p class="text-base text-pos_pdg">Leave blank to keep the current
+            password.</p>
+          <div class="w-full grid grid-cols-2 gap-5">
+            <div class="w-full flex flex-col items-start justify-start gap-2.5">
+              <label for="admin_password" class="text-base text-pos_bla font-medium">New admin password</label>
+              <input type="password" id="admin_password" name="admin_password"
+                class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+                placeholder="min 4 characters..." minlength="4">
+            </div>
+            <div class="w-full flex flex-col items-start justify-start gap-2.5">
+              <label for="admin_password_confirm" class="text-base text-pos_bla font-medium">Confirm new admin
+                password</label>
+              <input type="password" id="admin_password_confirm" name="admin_password_confirm"
+                class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+                placeholder="min 4 characters..." minlength="4">
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col items-start gap-0.5">
+          <h3 class="text-xl text-pos_bla font-bold">Change Cashier Password</h3>
+          <p class="text-base text-pos_pdg">Same for all cashiers. Leave blank to keep the current
+            password.</p>
+          <div class="w-full grid grid-cols-2 gap-5">
+            <div class="w-full flex flex-col items-start justify-start gap-2.5">
+              <label for="cashier_password" class="text-base text-pos_bla font-medium">New cashier password</label>
+              <input type="password" id="cashier_password" name="cashier_password"
+                class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+                placeholder="min 4 characters..." minlength="4">
+            </div>
+
+            <div class="w-full flex flex-col items-start justify-start gap-2.5">
+              <label for="cashier_password_confirm" class="text-base text-pos_bla font-medium">Confirm new cashier
+                password</label>
+              <input type="password" id="cashier_password_confirm" name="cashier_password_confirm"
+                class="w-full text-base text-pos_bla font-medium px-3 py-2.5 rounded-lg border-2 border-pos_bla/45"
+                placeholder="min 4 characters..." minlength="4">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full text-base text-pos_whi font-medium px-7 py-3 rounded-lg bg-pos_col">Save
+          Changes</button>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>
