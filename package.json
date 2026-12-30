@@ -1,11 +1,11 @@
 {
-  "name": "echo-pos",
+  "name": "denric-pos",
   "version": "1.0.0",
   "description": "",
   "main": "main.js",
   "scripts": {
-    "build": "tailwindcss -i ~/echo-pos/static/css/input.css -o ~/echo-pos/static/css/output.min.css --minify",
-    "watch": "tailwindcss -i ~/echo-pos/static/css/input.css -o ~/echo-pos/static/css/output.min.css --minify -w"
+    "build": "tailwindcss -i ./static/css/input.css -o ./static/css/output.min.css --minify",
+    "watch": "tailwindcss -i ./static/css/input.css -o ./static/css/output.min.css --minify -w"
   },
   "keywords": [],
   "author": "",

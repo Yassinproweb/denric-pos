@@ -15,9 +15,8 @@ import (
 	"github.com/labstack/echo/v5/middleware"
 )
 
-//go:embed views/* static
-var templateFS embed.FS
-var staticFS embed.FS
+//go:embed views static
+var files embed.FS
 
 // TemplateRenderer is a custom html/template renderer for Echo framework
 type TemplateRenderer struct {
@@ -38,7 +37,7 @@ func main() {
 	e.Use(middleware.RequestLogger())
 	e.Use(middleware.Recover())
 
-	e.StaticFS("/", echo.MustSubFS(staticFS, "static"))
+	e.StaticFS("/", echo.MustSubFS(files, "static"))
 
 	funcMap := template.FuncMap{
 		// Lets any partial (e.g. the sidebar header logo) get the business
@@ -47,7 +46,7 @@ func main() {
 	}
 
 	tmpl := template.Must(template.New("").Funcs(funcMap).ParseFS(
-		templateFS,
+		files,
 		"views/*.html",          // index.html and main.html
 		"views/partials/*.html", // POS UI partials
 		"views/others/*.html",   // POS UI subpages
