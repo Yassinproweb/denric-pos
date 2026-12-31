@@ -1,6 +1,6 @@
 @font-face {
   font-family: "hugeicons-stroke-rounded";
-  src: url("hgi-stroke-rounded.eot?t=1793389626789");
+  src: url("hgi-stroke-rounded.woff2");
   /* IE9*/
   src: url("hgi-stroke-rounded.eot?t=1793389626789#iefix") format("embedded-opentype"), url("hgi-stroke-rounded.woff2?t=1793389626789") format("woff2"), url("hgi-stroke-rounded.woff?t=1793389626789") format("woff"), url("hgi-stroke-rounded.ttf?t=1793389626789") format("truetype"), url("hgi-stroke-rounded.svg?t=1793389626789#hugeicons-stroke-rounded") format("svg");
   /* iOS 4.1- */
